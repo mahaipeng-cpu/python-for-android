@@ -112,13 +112,11 @@
 
         {% if service or args.launcher %}
         <service android:name="{{ args.service_class_name }}"
-                 android:process=":pythonservice"
-                 android:foregroundServiceType="specialUse" />
+                 android:process=":pythonservice" />
         {% endif %}
         {% for name in service_names %}
         <service android:name="{{ args.package }}.Service{{ name|capitalize }}"
-                 android:process=":service_{{ name }}"
-                 android:foregroundServiceType="specialUse" />
+                 android:process=":service_{{ name }}" />
         {% endfor %}
 
         <!-- tieren patch: alarm/boot receiver to start foreground service -->
