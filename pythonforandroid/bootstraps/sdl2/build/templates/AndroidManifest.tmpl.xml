@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Replace org.libsdl.app with the identifier of your game below, e.g.
      com.gamemaker.game
 -->
@@ -112,11 +112,13 @@
 
         {% if service or args.launcher %}
         <service android:name="{{ args.service_class_name }}"
-                 android:process=":pythonservice" />
+                 android:process=":pythonservice"
+                 android:foregroundServiceType="specialUse" />
         {% endif %}
         {% for name in service_names %}
         <service android:name="{{ args.package }}.Service{{ name|capitalize }}"
-                 android:process=":service_{{ name }}" />
+                 android:process=":service_{{ name }}"
+                 android:foregroundServiceType="specialUse" />
         {% endfor %}
 
         <!-- tieren patch: alarm/boot receiver to start foreground service -->
