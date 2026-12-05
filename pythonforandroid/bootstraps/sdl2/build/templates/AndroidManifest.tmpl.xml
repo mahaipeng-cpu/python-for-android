@@ -119,7 +119,7 @@
                  android:process=":service_{{ name }}" />
         {% endfor %}
 
-        # tieren patch: alarm/boot receiver 拉起前台服务(AlarmReceiver 走 android.add_src)
+        <!-- tieren patch: alarm/boot receiver to start foreground service -->
         {% for name in service_names %}
         <receiver android:name="{{ args.package }}.AlarmReceiver"
                   android:exported="false">
